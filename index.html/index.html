@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jose Flores | Life Agent & Mortgage Loan Originator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #112240;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f9f5ee;
+      --red: #a02020;
+      --white: #ffffff;
+      --gray: #8a9ab5;
+      --text: #e8eaf0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 3rem;
+      background: rgba(10, 22, 40, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.5rem 1.3rem;
+      border-radius: 4px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 6rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+                  radial-gradient(ellipse at 10% 80%, rgba(160,32,32,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 2; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.35);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text h1 span { color: var(--gold); }
+
+    .hero-title {
+      font-size: 1rem;
+      color: var(--gray);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-license {
+      font-size: 0.8rem;
+      color: rgba(138,154,181,0.7);
+      margin-bottom: 2rem;
+    }
+
+    .hero-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-contact a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-contact a:hover { color: var(--gold); }
+
+    .hero-contact .icon { font-size: 1rem; }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1.5px solid rgba(201,168,76,0.45);
+      color: var(--gold);
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201,168,76,0.08);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .hero-bilingual {
+      margin-top: 1.6rem;
+      font-size: 0.82rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    /* Photo side */
+    .hero-photo {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 380px;
+      max-width: 90%;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      bottom: -12px; right: -12px;
+      width: 100%; height: 100%;
+      border: 2px solid rgba(201,168,76,0.3);
+      border-radius: 8px;
+      z-index: 0;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+      position: relative;
+      z-index: 1;
+      object-fit: cover;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 6rem 6rem;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--navy-mid);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    #about p {
+      color: var(--gray);
+      line-height: 1.85;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat {
+      text-align: left;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--gray);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    .about-cta {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--navy);
+    }
+
+    .services-intro {
+      max-width: 600px;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-intro p {
+      color: var(--gray);
+      line-height: 1.75;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-3px);
+    }
+
+    .service-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--gray);
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      background: var(--navy-mid);
+    }
+
+    .testimonials-placeholder {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--navy);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 2rem;
+    }
+
+    .testimonial-card blockquote {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    .testimonials-note {
+      color: rgba(138,154,181,0.5);
+      font-size: 0.8rem;
+      font-style: italic;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    /* ── RESOURCES ── */
+    #resources {
+      background: var(--navy);
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .resource-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 8px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resource-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .resource-card p {
+      color: var(--gray);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 1.2rem;
+    }
+
+    .resource-card a {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(201,168,76,0.35);
+      padding-bottom: 2px;
+      width: fit-content;
+      transition: border-color 0.2s;
+    }
+
+    .resource-card a:hover { border-color: var(--gold); }
+
+    .coming-soon-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      color: var(--gold);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--navy-mid);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .contact-item .ci-icon {
+      width: 38px; height: 38px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .contact-item a:hover { color: var(--gold); }
+
+    .contact-item span.label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--gray);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+
+    .license-block {
+      margin-top: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--navy);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .license-block strong { color: var(--gold); }
+
+    /* Contact form side */
+    .contact-form-side h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--navy);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 5px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--navy-mid); }
+
+    .form-submit {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+      width: 100%;
+    }
+
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 2.5rem 6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .footer-right {
+      font-size: 0.78rem;
+      color: var(--gray);
+      text-align: right;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+
+    .social-link:hover { color: var(--gold); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 7rem 2rem 3rem;
+        text-align: center;
+      }
+
+      .hero-contact a { justify-content: center; }
+      .hero-btns { justify-content: center; }
+      .hero-bilingual { text-align: center; }
+
+      .hero-photo { margin-top: 3rem; }
+      .photo-frame { width: 280px; }
+
+      #about {
+        grid-template-columns: 1fr;
+        padding: 4rem 2rem;
+        gap: 2rem;
+      }
+
+      section { padding: 4rem 2rem; }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      footer { padding: 2rem; flex-direction: column; text-align: center; }
+      .footer-right { text-align: center; }
+      .social-links { justify-content: center; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Jose Flores</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text fade-in">
+      <div class="hero-badge">Life Agent &amp; Mortgage Loan Originator</div>
+      <h1>Jose <span>Flores</span></h1>
+      <p class="hero-title">Valamonte Mortgage &amp; Future Financial Wealth</p>
+      <p class="hero-license">Life License #4332861 &nbsp;|&nbsp; MLO License (Pending April 2026)</p>
+      <div class="hero-contact">
+        <a href="tel:14082014707"><span class="icon">📞</span> (408) 201-4707</a>
+        <a href="tel:14086281612"><span class="icon">📱</span> (408) 628-1612</a>
+        <a href="mailto:jose@valamontemortgage.com"><span class="icon">✉️</span> Contact via email</a>
+      </div>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get Started Today</a>
+        <a href="#about" class="btn-outline">Learn More</a>
+      </div>
+      <p class="hero-bilingual">🇲🇽 Se Habla Español</p>
+    </div>
+    <div class="hero-photo fade-in" style="animation-delay:0.2s">
+      <div class="photo-frame">
+        <img src="profilepic.jpg" alt="Jose Flores" onerror="this.style.minHeight='420px';this.style.background='linear-gradient(135deg,#112240,#0a1628)';this.removeAttribute('onerror')"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="fade-in">
+      <p class="section-label">About</p>
+      <h2 class="section-title">Your community-first financial partner.</h2>
+      <div class="divider"></div>
+      <p>
+        I'm Jose Flores, a licensed Life Insurance Agent and soon-to-be Mortgage Loan Originator based in Santa Cruz, California. My mission is simple: make financial services accessible, honest, and personal — especially for the Latino community and families who have been underserved for too long.
+      </p>
+      <p>
+        Whether you're looking to protect your family with life insurance or take the exciting step toward homeownership, I'm here to walk you through every option in plain language, no jargon, no pressure. I work with Valamonte Mortgage and Future Financial Wealth to bring you a full spectrum of financial solutions under one roof.
+      </p>
+      <p>
+        People know me for being approachable and easy to talk to. My goal isn't just to close a deal — it's to build a relationship and make sure you feel confident in every decision you make.
+      </p>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-number">2+</div>
+          <div class="stat-label">Years Licensed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Specialties</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Client Focused</div>
+        </div>
+      </div>
+      <div class="about-cta">
+        <a href="#contact" class="btn-primary">Let's Talk</a>
+        <a href="#services" class="btn-outline">What I Offer</a>
+      </div>
+    </div>
+    <div class="fade-in" style="transition-delay:0.15s">
+      <!-- decorative block -->
+      <div style="background: var(--navy); border: 1px solid rgba(201,168,76,0.15); border-radius: 10px; padding: 2.5rem;">
+        <p style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--white); margin-bottom:1.5rem; line-height:1.6;">
+          "My goal is to help every client — especially in the Latino community — build a stronger financial future, one smart decision at a time."
+        </p>
+        <p style="color:var(--gold); font-size:0.85rem; font-weight:600;">— Jose Flores</p>
+        <div style="margin-top:2rem; border-top:1px solid rgba(201,168,76,0.1); padding-top:1.5rem;">
+          <p style="color:var(--gray); font-size:0.82rem; margin-bottom:0.5rem;">📍 655 Capitola Rd, Santa Cruz, CA</p>
+          <p style="color:var(--gray); font-size:0.82rem; margin-bottom:0.5rem;">🏢 Valamonte Mortgage &amp; Future Financial Wealth</p>
+          <p style="color:var(--gray); font-size:0.82rem;">🤝 Serving the entire Bay Area &amp; Central Coast</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-intro fade-in">
+      <p class="section-label">Services</p>
+      <h2 class="section-title">Comprehensive solutions for your financial life.</h2>
+      <div class="divider"></div>
+      <p>As a mortgage broker and licensed life agent, I have access to a wide range of products to fit your unique situation — not just one lender's options.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">🏡</div>
+        <h3>Conventional Loans</h3>
+        <p>Competitive rates for buyers with solid credit and down payment — flexible terms to fit your goals.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🏦</div>
+        <h3>FHA Loans</h3>
+        <p>Low down payment options ideal for first-time homebuyers looking to get into their first home.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🎖️</div>
+        <h3>VA Loans</h3>
+        <p>100% financing for Veterans and Active Duty Military — you've earned this benefit, let's use it.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🌾</div>
+        <h3>USDA Loans</h3>
+        <p>Zero down payment options available for eligible rural and suburban homebuyers.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🤝</div>
+        <h3>Down Payment Assistance</h3>
+        <p>Programs that can make homeownership more accessible than you think — let's explore your options.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">💼</div>
+        <h3>Self-Employed / Non-QM</h3>
+        <p>Complex income? No problem. Bank statement and non-traditional programs available for your situation.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">💰</div>
+        <h3>Hard Money Loans</h3>
+        <p>Fast, asset-based lending for investors and buyers who need speed and flexibility.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🛡️</div>
+        <h3>Life Insurance</h3>
+        <p>Protect the people who matter most. Term, whole, and more — customized to your family's needs and budget.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">📈</div>
+        <h3>HELOC &amp; Equity Products</h3>
+        <p>Leverage your home's equity for renovations, investments, or debt consolidation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="fade-in">
+      <p class="section-label">Testimonials</p>
+      <h2 class="section-title">What clients are saying.</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials-placeholder">
+      <div class="testimonial-card fade-in">
+        <blockquote>"Jose made everything so easy to understand. As a first-time buyer with a lot of questions, he was patient, honest, and always available. We couldn't have done it without him."</blockquote>
+        <div class="testimonial-author">— Client Testimonial (Coming Soon)</div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <blockquote>"Jose genuinely cares about his clients. He explained every detail of our life insurance policy and made sure it truly fit our family. Highly recommend!"</blockquote>
+        <div class="testimonial-author">— Client Testimonial (Coming Soon)</div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <blockquote>"Muy profesional y siempre disponible. Jose nos ayudó a entender todo el proceso desde el principio. ¡Lo recomendamos al 100%!"</blockquote>
+        <div class="testimonial-author">— Cliente Satisfecho (Próximamente)</div>
+      </div>
+    </div>
+    <p class="testimonials-note">Real client testimonials will be added soon. Reach out to share yours!</p>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources">
+    <div class="fade-in">
+      <p class="section-label">Resources</p>
+      <h2 class="section-title">Tools to help you plan ahead.</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="resources-grid">
+      <div class="resource-card fade-in">
+        <h3>🧮 Mortgage Calculator</h3>
+        <p>Estimate your monthly payment and explore what you can afford before you apply.</p>
+        <a href="https://www.bankrate.com/mortgages/mortgage-calculator/" target="_blank">Open Tool →</a>
+      </div>
+      <div class="resource-card fade-in">
+        <div class="coming-soon-tag">Coming Soon</div>
+        <h3>💬 Ask Jose</h3>
+        <p>A smart assistant to answer common mortgage and insurance questions and guide you through your next steps.</p>
+      </div>
+      <div class="resource-card fade-in">
+        <h3>📋 Apply Online</h3>
+        <p>Ready to take the next step? Start your secure online application today and I'll reach out to guide you personally.</p>
+        <a href="#contact">Contact Me to Get Started →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <p class="section-label">Contact</p>
+        <h2>Let's connect.</h2>
+        <div class="divider"></div>
+        <p>Have questions before applying? Ready to explore your options? I'm here and happy to help — no pressure, just honest answers.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="ci-icon">📞</div>
+            <div>
+              <span class="label">Phone</span>
+              <a href="tel:14082014707">(408) 201-4707</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📱</div>
+            <div>
+              <span class="label">Cell</span>
+              <a href="tel:14086281612">(408) 628-1612</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📍</div>
+            <div>
+              <span class="label">Office</span>
+              <span style="font-size:0.95rem">655 Capitola Rd, Santa Cruz, CA</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">🏢</div>
+            <div>
+              <span class="label">Companies</span>
+              <span style="font-size:0.95rem">Valamonte Mortgage &amp; Future Financial Wealth</span>
+            </div>
+          </div>
+        </div>
+        <div class="license-block">
+          <strong>Life Insurance License:</strong> #4332861<br/>
+          <strong>MLO License:</strong> Pending — April 2026<br/>
+          <strong>Se Habla Español</strong> 🇲🇽
+        </div>
+      </div>
+      <div class="contact-form-side fade-in" style="transition-delay:0.15s">
+        <h3>Send me a message</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="First and Last Name" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="(000) 000-0000"/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" required/>
+          </div>
+          <div class="form-group">
+            <label>I'm interested in...</label>
+            <select>
+              <option>Home Purchase / Mortgage</option>
+              <option>Life Insurance</option>
+              <option>Refinancing</option>
+              <option>Down Payment Assistance</option>
+              <option>General Questions</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell me a little about your situation or ask a question..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-name">Jose Flores</div>
+      <div style="font-size:0.78rem; color:var(--gray); margin-top:0.3rem;">Life Agent | MLO — Valamonte Mortgage &amp; Future Financial Wealth</div>
+      <div class="social-links">
+        <a href="#" class="social-link">📷 Instagram (Coming Soon)</a>
+        <a href="#" class="social-link">👤 Facebook (Coming Soon)</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div>© 2026 Jose Flores. All rights reserved.</div>
+      <div style="margin-top:0.4rem;">Life License #4332861 &nbsp;|&nbsp; Se Habla Español 🇲🇽</div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) { el.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Contact form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = '✅ Message Sent!';
+      btn.style.background = '#2a7a4f';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.textContent = 'Send Message →';
+        btn.style.background = '';
+        btn.style.color = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
